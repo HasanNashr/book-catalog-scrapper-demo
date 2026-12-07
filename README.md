@@ -1,24 +1,30 @@
-# Book Catalog Scraper & Data Cleaner
+# Web Scraping Portfolio Demos (Static & Dynamic)
 
-Python web scraper built to extract book catalog listings and detail-page category metadata across paginated pages, normalize values (`price_gbp`, `rating`, `in_stock`), deduplicate product URLs, and export clean `CSV` and `JSON` outputs.
+Collection of Python web scraping samples covering static HTML catalog extraction with data cleaning/deduplication (`requests` + `BeautifulSoup`) and JavaScript-rendered page extraction (`Playwright`).
 
-## Overview
-- **Target Source:** `https://books.toscrape.com/` (paginated catalog + product detail pages)
-- **Extracted & Normalized Fields:**
-  - `title` (`str`): Cleaned book title
-  - `category` (`str`): Extracted from breadcrumb navigation on each book's detail page
-  - `price_gbp` (`float`): Numeric price value stripped of currency symbols
-  - `rating` (`int`): Star rating mapped from text labels (`One`–`Five`) to `1`–`5`
-  - `in_stock` (`bool`): Availability status parsed as boolean
-  - `product_url` (`str`): Resolved absolute product detail URL used for deduplication
-- **Sample Output:** Included in `output/sample_books.csv` and `output/sample_books.json`
+## Included Samples
+
+### 1. Book Catalog Scraper & Data Cleaner (`scrapper.py`)
+- **Target:** `https://books.toscrape.com/` (paginated listings + detail page category lookup)
+- **Normalized Fields:** `title`, `category`, `price_gbp` (`float`), `rating` (`int` `1–5`), `in_stock` (`bool`), `product_url`
+- **Sample Output:** `output/sample_books.csv` and `output/sample_books.json`
+
+### 2. Dynamic Quotes Scraper (`dynamic-quotes/scrapper.py`)
+- **Target:** `https://quotes.toscrape.com/js/` (JS-rendered cards + pagination via `Playwright`)
+- **Normalized Fields:** `page`, `author`, `quote` (whitespace-normalized), `tags`, `tag_count`, `source_url`
+- **Sample Output:** `dynamic-quotes/output/sample_quotes.csv` and `dynamic-quotes/output/sample_quotes.json`
 
 ## Project Structure
 ```text
-portfolio-book-scraper/
+.
+├── dynamic-quotes/
+│   ├── output/
+│   │   ├── sample_quotes.csv
+│   │   └── sample_quotes.json
+│   └── scrapper.py
 ├── output/
 │   ├── sample_books.csv
 │   └── sample_books.json
-├── scraper.py
 ├── .gitignore
-└── README.md
+├── README.md
+└── scrapper.py
